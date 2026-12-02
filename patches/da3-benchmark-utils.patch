@@ -1,0 +1,63 @@
+diff --git a/src/depth_anything_3/bench/utils.py b/src/depth_anything_3/bench/utils.py
+index ca65477..4c5ff01 100644
+--- a/src/depth_anything_3/bench/utils.py
++++ b/src/depth_anything_3/bench/utils.py
+@@ -21,6 +21,7 @@ Contains:
+ - Geometry utilities (quaternion conversion, etc.)
+ """
+ 
++import os
+ from typing import Dict as TDict, Optional, Tuple, Union
+ 
+ import numpy as np
+@@ -84,7 +85,10 @@ def nn_correspondance(verts1: np.ndarray, verts2: np.ndarray) -> np.ndarray:
+         return np.array([])
+ 
+     kdtree = KDTree(verts1)
+-    distances, _ = kdtree.query(verts2)
++    workers = int(os.environ.get("DA3_BENCH_KDTREE_WORKERS", "1"))
++    if workers < 1:
++        raise ValueError("DA3_BENCH_KDTREE_WORKERS must be positive")
++    distances, _ = kdtree.query(verts2, workers=workers)
+     return distances.reshape(-1)
+ 
+ 
+diff --git a/src/depth_anything_3/bench/datasets/eth3d.py b/src/depth_anything_3/bench/datasets/eth3d.py
+--- a/src/depth_anything_3/bench/datasets/eth3d.py
++++ b/src/depth_anything_3/bench/datasets/eth3d.py
+@@ -283,7 +283,8 @@
+ 
+         # Load and sample ground truth mesh
+         gt_mesh = o3d.io.read_triangle_mesh(gt_mesh_path)
+-        gt_pcd = sample_points_from_mesh(gt_mesh, self.sampling_number)
++        sample_gt = getattr(self, "sample_gt_mesh", sample_points_from_mesh)
++        gt_pcd = sample_gt(gt_mesh, self.sampling_number)
+ 
+         # Load predicted point cloud
+         pred_pcd = o3d.io.read_point_cloud(fuse_path)
+diff --git a/src/depth_anything_3/bench/datasets/sevenscenes.py b/src/depth_anything_3/bench/datasets/sevenscenes.py
+--- a/src/depth_anything_3/bench/datasets/sevenscenes.py
++++ b/src/depth_anything_3/bench/datasets/sevenscenes.py
+@@ -189,7 +189,8 @@
+ 
+         # Load and sample ground truth mesh
+         gt_mesh = o3d.io.read_triangle_mesh(gt_mesh_path)
+-        gt_pcd = sample_points_from_mesh(gt_mesh, self.sampling_number)
++        sample_gt = getattr(self, "sample_gt_mesh", sample_points_from_mesh)
++        gt_pcd = sample_gt(gt_mesh, self.sampling_number)
+ 
+         # Load predicted point cloud
+         pred_pcd = o3d.io.read_point_cloud(fuse_path)
+diff --git a/src/depth_anything_3/bench/datasets/scannetpp.py b/src/depth_anything_3/bench/datasets/scannetpp.py
+--- a/src/depth_anything_3/bench/datasets/scannetpp.py
++++ b/src/depth_anything_3/bench/datasets/scannetpp.py
+@@ -266,7 +266,8 @@
+ 
+         # Load ground truth mesh and sample points
+         gt_mesh = o3d.io.read_triangle_mesh(gt_mesh_path)
+-        gt_pcd = sample_points_from_mesh(gt_mesh, self.sampling_number)
++        sample_gt = getattr(self, "sample_gt_mesh", sample_points_from_mesh)
++        gt_pcd = sample_gt(gt_mesh, self.sampling_number)
+ 
+         # Load predicted point cloud
+         pred_pcd = o3d.io.read_point_cloud(fuse_path)

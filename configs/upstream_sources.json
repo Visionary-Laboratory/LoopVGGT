@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {"name": "vggt", "url": "https://github.com/facebookresearch/vggt.git", "commit": "a288dd0f14786c93483e45524328726ab7b1b4ce", "python_path": ".", "license": "LICENSE.txt"},
+    {"name": "pi3", "url": "https://github.com/yyfz/Pi3.git", "commit": "9fa3ddb3f8d53041f8b2738df404f62223bbaa7b", "python_path": ".", "license": "LICENSE"},
+    {"name": "depth-anything-3", "url": "https://github.com/ByteDance-Seed/Depth-Anything-3.git", "commit": "3d835ec1a5802d64a8b8b15f817a1ab54809bfe4", "python_path": "src", "license": "LICENSE", "patch": "patches/da3-benchmark-utils.patch"},
+    {"name": "map-anything", "url": "https://github.com/facebookresearch/map-anything.git", "commit": "3d10cf7a3016fc0f9bb13a071ee66c47b10be0d9", "python_path": ".", "license": "LICENSE"},
+    {"name": "vggt-omega", "url": "https://github.com/facebookresearch/vggt-omega.git", "commit": "39a0cb8af88554f15ddcb5354cd52bde588fa014", "python_path": ".", "license": "LICENSE"},
+    {"name": "DTUeval-python", "url": "https://github.com/chenxiex/DTUeval-python.git", "commit": "f30552a262ddeba8cd95da5e91e8e02e961423f8", "license": "LICENSE"},
+    {"name": "uniception", "url": "https://github.com/castacks/UniCeption.git", "commit": "802ebc1783d71bbaa9d139c88d87d062ad18ce62", "python_path": ".", "license": "LICENSE", "version": "0.1.7"}
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "title": "Training-Free Looped Vision Geometry Transformers",
+  "indexing": "zero-based inclusive endpoints",
+  "K_definition": "total evaluations of the window; K-1 additional evaluations",
+  "models": {
+    "vggt": {
+      "name": "VGGT",
+      "checkpoint": "VGGT-1B.pt",
+      "runner": "run_vggt_benchmark_suite.py",
+      "index_unit": "frame/global attention pair",
+      "start": 5,
+      "end": 8,
+      "K": 4,
+      "token_scope": "all",
+      "anchor_beta": 0.0,
+      "tasks_by_dataset": {
+        "hiroom": [
+          "da3-hiroom"
+        ],
+        "eth3d": [
+          "da3-eth3d",
+          "omega-eth3d-legacy-depth"
+        ],
+        "dtu": [
+          "da3-dtu64",
+          "da3-dtu49"
+        ],
+        "7scenes": [
+          "da3-7scenes",
+          "omega-7scenes"
+        ],
+        "nrgbd": [
+          "omega-nrgbd"
+        ],
+        "scannetpp": [
+          "da3-scannetpp"
+        ],
+        "dycheck": [
+          "omega-dycheck"
+        ],
+        "sintel": [
+          "omega-sintel"
+        ],
+        "tum-dynamic": [
+          "omega-tum-dynamic"
+        ]
+      },
+      "dtype": "bfloat16"
+    },
+    "pi3": {
+      "name": "Pi3",
+      "checkpoint": "pi3-original.safetensors",
+      "runner": "run_pi3_benchmark_suite.py",
+      "index_unit": "within-view/cross-view attention pair",
+      "start": 4,
+      "end": 8,
+      "K": 3,
+      "token_scope": "all",
+      "anchor_beta": 0.0,
+      "tasks_by_dataset": {
+        "hiroom": [
+          "da3-hiroom"
+        ],
+        "eth3d": [
+          "da3-eth3d",
+          "omega-eth3d-legacy-depth"
+        ],
+        "dtu": [
+          "da3-dtu64",
+          "da3-dtu49"
+        ],
+        "7scenes": [
+          "da3-7scenes",
+          "omega-7scenes"
+        ],
+        "nrgbd": [
+          "omega-nrgbd"
+        ],
+        "scannetpp": [
+          "da3-scannetpp"
+        ],
+        "dycheck": [
+          "omega-dycheck"
+        ],
+        "sintel": [
+          "omega-sintel"
+        ],
+        "tum-dynamic": [
+          "omega-tum-dynamic"
+        ]
+      },
+      "dtype": "bfloat16"
+    },
+    "da3": {
+      "name": "Depth Anything 3 Giant 1.1",
+      "checkpoint": "da3-giant-1.1",
+      "runner": "run_geometry_benchmark_suite.py",
+      "index_unit": "single-view physical block",
+      "start": 6,
+      "end": 6,
+      "K": 3,
+      "token_scope": "all",
+      "anchor_beta": 0.0,
+      "tasks_by_dataset": {
+        "hiroom": [
+          "da3-hiroom"
+        ],
+        "eth3d": [
+          "da3-eth3d",
+          "omega-eth3d-legacy-depth"
+        ],
+        "dtu": [
+          "da3-dtu64",
+          "da3-dtu49"
+        ],
+        "7scenes": [
+          "da3-7scenes",
+          "omega-7scenes"
+        ],
+        "nrgbd": [
+          "omega-nrgbd"
+        ],
+        "scannetpp": [
+          "da3-scannetpp"
+        ],
+        "dycheck": [
+          "omega-dycheck"
+        ],
+        "sintel": [
+          "omega-sintel"
+        ],
+        "tum-dynamic": [
+          "omega-tum-dynamic"
+        ]
+      },
+      "dtype": "bfloat16"
+    },
+    "mapanything": {
+      "name": "MapAnything",
+      "checkpoint": "map-anything",
+      "runner": "run_geometry_benchmark_suite.py",
+      "index_unit": "physical fusion block (global then frame)",
+      "start": 2,
+      "end": 3,
+      "K": 2,
+      "token_scope": "all including scene scale token",
+      "anchor_beta": 0.0,
+      "tasks_by_dataset": {
+        "hiroom": [
+          "da3-hiroom"
+        ],
+        "eth3d": [
+          "da3-eth3d",
+          "omega-eth3d-legacy-depth"
+        ],
+        "dtu": [
+          "da3-dtu64",
+          "da3-dtu49"
+        ],
+        "7scenes": [
+          "da3-7scenes",
+          "omega-7scenes"
+        ],
+        "nrgbd": [
+          "omega-nrgbd"
+        ],
+        "scannetpp": [
+          "da3-scannetpp"
+        ],
+        "dycheck": [
+          "omega-dycheck"
+        ],
+        "sintel": [
+          "omega-sintel"
+        ],
+        "tum-dynamic": [
+          "omega-tum-dynamic"
+        ]
+      },
+      "dtype": "bfloat16"
+    },
+    "vggt-omega": {
+      "name": "VGGT-Omega 1B/512",
+      "checkpoint": "vggt_omega_1b_512.pt",
+      "runner": "run_vggt_benchmark_suite.py",
+      "index_unit": "frame/inter-frame attention pair",
+      "start": 8,
+      "end": 9,
+      "K": 4,
+      "token_scope": "patch",
+      "anchor_beta": 0.125,
+      "loop_mode": "block",
+      "loop_unit": "pair",
+      "tasks_by_dataset": {
+        "7scenes": [
+          "omega-7scenes"
+        ],
+        "nrgbd": [
+          "omega-nrgbd"
+        ],
+        "eth3d": [
+          "omega-eth3d"
+        ],
+        "dycheck": [
+          "omega-dycheck"
+        ],
+        "sintel": [
+          "omega-sintel"
+        ],
+        "tum-dynamic": [
+          "omega-tum-dynamic"
+        ]
+      },
+      "dtype": "bfloat16"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "models": {
+    "vggt": {
+      "repo_id": "facebook/VGGT-1B", "revision": "860abec7937da0a4c03c41d3c269c366e82abdf9",
+      "files": [{"remote": "model.pt", "local": "VGGT-1B.pt", "sha256": "d15bf50a8615c8225ed48b51ea5cac673d82442ec0309036df555a053253afe0", "bytes": 5026874952}]
+    },
+    "pi3": {
+      "repo_id": "yyfz233/Pi3", "revision": "ae722e7039287d0c8fde9f11f197f804f44b510c",
+      "files": [{"remote": "model.safetensors", "local": "pi3-original.safetensors", "sha256": "33580e4702ac671558aedeab1148fd08118f7ce45bdbeb99f3e3cf340062875d", "bytes": 3834909248}]
+    },
+    "da3": {
+      "repo_id": "depth-anything/DA3-GIANT-1.1", "revision": "72ee9f89ce4e50d704e9d55ee9c646ec8dc25a19",
+      "files": [
+        {"remote": "config.json", "local": "da3-giant-1.1/config.json", "sha256": "74626a50d6dee2a11820291a4305c1a34aa5adc4f7260908bbdbc9a939ba8e93", "bytes": 1880},
+        {"remote": "model.safetensors", "local": "da3-giant-1.1/model.safetensors", "sha256": "1e47a08338ca73a6d6a21d37fd060b26b993b672bc6ddf6295fe474df2592001", "bytes": 5422814644}
+      ]
+    },
+    "mapanything": {
+      "repo_id": "facebook/map-anything", "revision": "a1d87e9086706fb9974f3be5a3e3a0ca5401c5aa",
+      "files": [
+        {"remote": "config.json", "local": "map-anything/config.json", "sha256": "65701d09d99ed37a21d295f0d138978b3d584ab3bccdbcb4a2853da212b676c5", "bytes": 5776},
+        {"remote": "model.safetensors", "local": "map-anything/model.safetensors", "sha256": "981f060c64664dff3272b5f5a823d350abe71a2f144444db4cfc325f3ed5a3a0", "bytes": 4914062480}
+      ]
+    },
+    "vggt-omega": {
+      "repo_id": "facebook/VGGT-Omega", "revision": "1041e80fc0e911235d3426b0a3d9a81075111a53", "gated": true,
+      "modelscope": {"repo_id": "facebook/VGGT-Omega", "revision": "f4fe2040e400351980060e5391e12f00a6c037b2"},
+      "files": [{"remote": "vggt_omega_1b_512.pt", "local": "vggt_omega_1b_512.pt", "sha256": "c02da418b18bb01d0392598d3f6147366bcde1bb70fd08a5e3bf7925b0667934", "bytes": 4576706117}]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+# Local dependencies, datasets, weights and generated outputs
+third_party/
+checkpoints/
+data/
+results/
+outputs/
+.venv/
+.env
+.env.*
+*.pt
+*.pth
+*.safetensors
+*.npz
+!/demo/backpack/depth.npz
+!/demo/terrains/gt.npz
+*.npy
+*.ply
+*.log
+# Python and editor caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.DS_Store
+.vscode/
+.idea/
+
+# Optional isolated uv bootstrap.
+.runtime/
